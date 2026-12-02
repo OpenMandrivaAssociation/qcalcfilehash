@@ -1,0 +1,36 @@
+--- a/main.cpp
++++ b/main.cpp
+@@ -3,7 +3,10 @@
+ #include <QLibraryInfo>
+ #include <QCommandLineParser>
+ 
++#include <openssl/opensslv.h>
++#if OPENSSL_VERSION_MAJOR < 4
+ #include <openssl/engine.h>
++#endif
+ 
+ #include "mainwindow.h"
+ #include "ObjectConsole.h"
+@@ -12,6 +15,11 @@
+ 
+ // Engine gost initialization
+ int init_gost(){
++#if OPENSSL_VERSION_MAJOR >= 4
++    /* The GOST ENGINE API was removed in OpenSSL 4. */
++    return 0;
++#else
++
+     static ENGINE *e = NULL;
+ 
+     ENGINE_load_builtin_engines();
+@@ -35,9 +43,9 @@
+     }
+ 
+     return 1;
++#endif
+ }
+ 
+-
+ int main(int argc, char *argv[]){
+ #ifdef Q_OS_LINUX
+     bool useGUI = getenv("DISPLAY") != NULL;

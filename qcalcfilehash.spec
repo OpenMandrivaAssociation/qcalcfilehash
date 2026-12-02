@@ -6,6 +6,7 @@ License:	GPLv3+
 Group:		File tools
 Url:		https://bitbucket.org/admsasha/qcalcfilehash
 Source0:	https://bitbucket.org/admsasha/QCalcFileHash/downloads/%{name}-%{version}.tar.gz
+Patch0:		qcalcfilehash-1.1.1-openssl4.patch
 
 BuildRequires:	qt5-linguist-tools
 BuildRequires:  qt5-macros
@@ -29,6 +30,7 @@ Hash calculator (SHA1, SHA-224, SHA-256, SHA-384, SHA-512, MD5, CRC32, CRC8).
 
 %prep
 %setup -q
+%patch 0 -p1
 
 %build
 %qmake_qt5
